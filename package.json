@@ -1,0 +1,40 @@
+{
+	"name": "@tengen-agent/tengen-plugin-xiaohongshu",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"check": "tsc --noEmit",
+		"test": "node node_modules/vitest/vitest.mjs run",
+		"pretest": "npm --prefix service ci --ignore-scripts",
+		"pack": "tengen-plugin pack"
+	},
+	"dependencies": {
+		"qrcode": "^1.5.4"
+	},
+	"devDependencies": {
+		"@iconify-json/solar": "^1.2.5",
+		"@iconify/tailwind4": "^1.0.6",
+		"@tailwindcss/vite": "^4.1.12",
+		"@testing-library/react": "^16.3.0",
+		"@types/qrcode": "^1.5.5",
+		"@types/react": "^19.1.1",
+		"@types/react-dom": "^19.1.1",
+		"@tengen-agent/plugin-cli": "^0.1.0",
+		"@tengen-agent/plugin-sdk": "^0.1.0",
+		"@tengen-agent/plugin-vite": "^0.1.0",
+		"jsdom": "^26.1.0",
+		"react": "19.1.1",
+		"react-dom": "19.1.1",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^5.9.2",
+		"vite": "^7.1.7",
+		"vitest": "^3.2.6"
+	},
+	"license": "Apache-2.0",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/tengen-agent/tengen-plugin-xiaohongshu.git"
+	}
+}
