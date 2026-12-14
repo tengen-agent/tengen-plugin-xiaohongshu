@@ -27,5 +27,5 @@ export default defineConfig({
     tengenPluginFederation({ name: "xiaohongshu", entry: "./src/index.tsx" }),
   ],
   build: { assetsInlineLimit: 0 },
-  esbuild: { jsx: "automatic", jsxImportSource: "react" },
+  oxc: { jsx: { runtime: "automatic", importSource: "react" } },
 });

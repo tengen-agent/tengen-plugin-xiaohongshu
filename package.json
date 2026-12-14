@@ -4,11 +4,13 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "vite build",
-		"check": "tsc --noEmit",
-		"test": "node node_modules/vitest/vitest.mjs run",
-		"pretest": "npm --prefix service ci --ignore-scripts",
-		"pack": "tengen-plugin pack"
+		"build": "vp build",
+		"check": "tsc --noEmit && pnpm -C service run check",
+		"test": "vp test run --dir src/test && pnpm -C service run test",
+		"pack": "tengen-plugin pack",
+		"validate": "tengen-plugin validate",
+		"dev": "tengen-plugin dev",
+		"install:tengen": "pnpm run build && tengen-plugin pack && tengen-plugin-cli add ."
 	},
 	"dependencies": {
 		"qrcode": "^1.5.4"
@@ -19,22 +21,28 @@
 		"@tailwindcss/vite": "^4.1.12",
 		"@testing-library/react": "^16.3.0",
 		"@types/qrcode": "^1.5.5",
-		"@types/react": "^19.1.1",
-		"@types/react-dom": "^19.1.1",
-		"@tengen-agent/plugin-cli": "^0.1.0",
-		"@tengen-agent/plugin-sdk": "^0.1.0",
-		"@tengen-agent/plugin-vite": "^0.1.0",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@tengen-agent/plugin-cli": "^0.1.1",
+		"@tengen-agent/plugin-sdk": "^0.1.1",
+		"@tengen-agent/plugin-vite": "^0.1.1",
 		"jsdom": "^26.1.0",
-		"react": "19.1.1",
-		"react-dom": "19.1.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
 		"tailwindcss": "^4.3.3",
-		"typescript": "^5.9.2",
-		"vite": "^7.1.7",
-		"vitest": "^3.2.6"
+		"typescript": "7.0.2",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+		"vitest": "5.1.2",
+		"vite-plus": "1.10.0",
+		"@types/node": "24.19.5"
 	},
 	"license": "Apache-2.0",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/tengen-agent/tengen-plugin-xiaohongshu.git"
+	},
+	"packageManager": "pnpm@12.29.0",
+	"engines": {
+		"node": "24.24.0"
 	}
 }

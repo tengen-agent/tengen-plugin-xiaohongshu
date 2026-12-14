@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
+import pkg from "../../package.json";
 import { describe, expect, it } from "vitest";
 import manifest from "../../plugin.json";
 import ability from "../../ability.json";
@@ -20,19 +21,11 @@ describe("packaged service contract", () => {
 		});
 	});
 
-	it("keeps catalog and package versions aligned and packaged details resolvable", () => {
-		const catalog = JSON.parse(
-			readFileSync(
-				new URL("../../../../../.tengen/marketplace.source.json", import.meta.url),
-				"utf8",
-			),
-		);
-		expect(
-			catalog.abilities.find(
-				(item: { slug: string }) => item.slug === manifest.id,
-			)?.version,
-		).toBe(manifest.version);
+	it("keeps the standalone catalog entry and package aligned with the plugin and its detail resources", () => {
+		expect(ability.slug).toBe(manifest.id);
 		expect(ability.version).toBe(manifest.version);
+		expect(pkg.version).toBe(manifest.version);
+		expect(pkg.name).toBe(`@tengen-agent/tengen-plugin-${manifest.id}`);
 		for (const path of [ability.detail.path, ability.detail.i18n.zh.path]) {
 			expect(existsSync(new URL("../../" + path, import.meta.url))).toBe(true);
 		}

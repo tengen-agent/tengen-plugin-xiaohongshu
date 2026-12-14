@@ -5,22 +5,22 @@ Tengen 桌面插件工程。**先读手册再写代码**——不要凭记忆写
 ## 第一步：装依赖，然后找到手册
 
 ```bash
-npm install
-npx tengen-plugin-cli docs
+pnpm install --frozen-lockfile
+pnpm exec tengen-plugin-cli docs
 ```
 
-`npm install` 必须先跑：`tengen-plugin-cli` 是 `@tengen-agent/plugin-cli` 的命令名，装完才在
-`node_modules/.bin` 里。还没装就想跑，用全名 `npx @tengen-agent/plugin-cli docs`。
+`pnpm install --frozen-lockfile` 必须先跑：`tengen-plugin-cli` 是 `@tengen-agent/plugin-cli` 的命令名，装完才在
+`node_modules/.bin` 里。还没装就想跑，用全名 `pnpm dlx @tengen-agent/plugin-cli docs`。
 
 **手册会过期。** 它是随 SDK 装进 `node_modules` 的快照，工程不升级就永远停在初始化那天的
 版本——本文件同样是那天的快照。开工前先确认一次：
 
 ```bash
-npx tengen-plugin-cli docs --check-latest
+pnpm exec tengen-plugin-cli docs --check-latest
 ```
 
-落后就按它打印的命令升级 SDK 再重读手册。`docs` 的输出永远比本文件新（`npx` 默认取最新的
-CLI），**两者冲突时以它为准**。
+落后就按它打印的命令升级 SDK 再重读手册。`pnpm exec` 运行仓库锁定的 CLI，
+**如有冲突，以当前 SDK 对应的手册为准**。
 
 它打印出随 `@tengen-agent/plugin-sdk` 一起装进 `node_modules` 的手册目录**绝对路径**，以及
 这份手册对应的 SDK 版本。**不要硬编码这个路径**：工作区可能把依赖提升到仓库根，一仓多插件
@@ -41,26 +41,25 @@ CLI），**两者冲突时以它为准**。
 ## 开发闭环
 
 ```bash
-npm run dev            # Vite + Module Federation 开发服务器
-npm run build          # 产出 dist/
-npm run install:tengen  # 打包并装进正在运行的 Tengen（需要 Tengen 已启动）
-npx tengen-plugin-cli watch   # 开热更新：宿主改从本工程目录加载，改完即生效
-npx tengen-plugin-cli uninstall  # 卸载（省略 id 即本工程对应的插件）
+pnpm run dev            # Vite + Module Federation 开发服务器
+pnpm run build          # 产出 dist/
+pnpm run install:tengen  # 打包并装进正在运行的 Tengen（需要 Tengen 已启动）
+pnpm exec tengen-plugin-cli watch   # 开热更新：宿主改从本工程目录加载，改完即生效
+pnpm exec tengen-plugin-cli uninstall  # 卸载（省略 id 即本工程对应的插件）
 ```
 
 `install:tengen` 走 `tengen-plugin-cli add .`：它找到本工程打出来的归档，交给正在运行的
 Desktop 校验、授权、安装。它**不会**直接写 `~/.tengen/plugins`。
 
-装完若提示有 pending 版本，用 `npx tengen-plugin-cli reload xiaohongshu` 让宿主应用它。
+装完若提示有 pending 版本，用 `pnpm exec tengen-plugin-cli reload xiaohongshu` 让宿主应用它。
 
 开发期建议开热更新（`watch`）：之后改源码即时生效，不用每次重新打包安装。改 `plugin.json`
 的权限或命令声明时仍需重新安装一次，让宿主把授权落盘。`watch --stop` 关闭。
 
 ## 能力市场发布
 
-本仓库采用静态分发模式。修改插件版本时同步仓库根 .tengen/marketplace.source.json 与包内身份文件，回仓库根运行 node scripts/marketplace.mjs check。
-源码 PR 审核合入 main 后，CI 构建新版本并生成 gh-pages 索引。不要手工维护 marketplaceVersion 或 releases，也不要对源码目录运行旧的 Plugin CLI sync。
-生成目录由 CI 使用固定版本的 Tengen 校验器对账；详见根目录 AGENTS.md 与 docs/marketplace-v3.md。
+本仓库仅维护独立插件。修改版本时同步包内身份文件，执行 `pnpm run validate` 与 `pnpm run pack`。
+推送 main 只做检查和构建；发布工作流仅针对 `v*` 标签上传 `.tengenpkg` 到 GitHub Release。市场索引由独立市场仓库维护。
 
 ## 不可违反的几条
 

@@ -5,14 +5,19 @@
   "scripts": {
     "check": "tsc --noEmit",
     "build": "tsc",
-    "test": "vitest run --config vitest.config.ts"
+    "test": "vp test run --config vitest.config.ts"
   },
   "dependencies": {
     "playwright-core": "^1.55.0"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "typescript": "^5.9.2",
-    "vitest": "^3.2.7"
+    "@types/node": "24.19.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "vite-plus": "1.10.0"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "24.24.0"
   }
 }
